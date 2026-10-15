@@ -158,6 +158,9 @@
   <div class="nav__inner">
     <a href="/" class="nav__mark" style:--mark-fill={headerFill}>Hey it's Ada</a>
   </div>
+  <!-- Mastodon identity verification (rel="me") — present in the HTML,
+       invisible to visitors. -->
+  <a rel="me" href="https://datasci.social/@adahomolova" class="visually-hidden">Mastodon</a>
 </header>
 
 <main class:bare>
@@ -265,6 +268,19 @@
     font-size: clamp(22px, 3.4vw, 30px);
     letter-spacing: -0.01em;
     line-height: 1;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 
   main {
