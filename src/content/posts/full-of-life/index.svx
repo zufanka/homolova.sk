@@ -22,7 +22,10 @@ That was my first day working as a fruit picker at the local organic orchard. Fi
 
 In the months that followed, there were more moments that had the same effect on me, even if they did not involve me crossing paths with any wild forces of nature. The orchard, surrounded by mountains as far as the eye can see, kept providing the feeling of aliveness simply by being what it is: a place full of life.
 
-<img src="./media/orchard-1.jpg" alt="The orchard" />
+<figure class="photo">
+  <img src="./media/orchard-1.jpg" alt="The orchard" />
+  <figcaption>At work</figcaption>
+</figure>
 
 There were the animals. Birds I rarely saw, but they left their marks on the fruit. They would break the protective skin open with their beaks to expose the sweetness to others: wasps, hornets, wood lice. There were worms and earwigs that made apples their home. Edible home. They just sat inside and ate. Imagine the abundance of their life! They would make doors from leaves pressed to the outside of the wormholes as if to say "Stay away." We would take them anyway and press their houses into apple juice. And sometimes I would pick an apple with a complete insect party in it. Those I would leave to rot in the grass.
 
@@ -42,7 +45,10 @@ Needless to say: days spent out there picking fruit were very different from my 
 
 On the days working in the orchard I had to be awake early. Eat breakfast then bike for 30 minutes, morning mist still in the air, mountains covered with clouds. Lungs filling with fresh air while pedaling uphill. Once among the trees, the sun was slowly warming my skin. And the wind rustling through the leaves was making a soothing soft white noise on the background.
 
-<img src="./media/on-my-way-to-work.jpg" alt="On my way to work" />
+<figure class="photo">
+  <img src="./media/on-my-way-to-work.jpg" alt="On my way to work" />
+  <figcaption>On my way to work</figcaption>
+</figure>
 
 I wouldn't want to replace my current work with fruit picking. But it showed me what is possible: for work to leave me relaxed and energized. And that is what I would like to work towards in everything I do.
 
@@ -51,3 +57,9 @@ The season is nearly done now. I have a small stash of apples in the cool cupboa
 And I am already looking forward to the next season. To see, feel and learn more.
 
 And to the butter pears, of course.
+
+<style>
+  .photo figcaption {
+    text-align: center;
+  }
+</style>
