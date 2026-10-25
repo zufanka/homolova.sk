@@ -47,6 +47,11 @@
       Wanna work with me? Get in touch via
       <a href={emailHref}>{emailDisplay}</a>.
     </p>
+    <p class="hello__contact">
+      You can also find me on
+      <a href="https://bsky.app/profile/adahomolova.bsky.social" rel="me">Bluesky</a> and
+      <a href="https://datasci.social/@adahomolova" rel="me">Mastodon</a>.
+    </p>
   </header>
 
   <section>

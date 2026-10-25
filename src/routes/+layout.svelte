@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { page } from '$app/state';
+  import { afterNavigate } from '$app/navigation';
   import type { LayoutMeta } from '$lib/posts';
   import {
     SITE_URL,
@@ -51,7 +52,12 @@
       }
     })
   );
-  const showSubscribeLink = $derived(page.url.pathname !== '/newsletter');
+  let menuOpen = $state(false);
+
+  // Native details/summary handles open/close; the only JS assist is closing
+  // the menu after an in-app navigation so it never lingers on the next page.
+  afterNavigate(() => { menuOpen = false; });
+
   const footerSiteBg = $derived(meta?.footerBg ?? 'var(--bg)');
   const footerAccent = $derived(meta?.footerAccent ?? 'var(--accent, var(--pink))');
 
@@ -127,40 +133,31 @@
   ></script>
 </svelte:head>
 
-{#snippet footerLinks()}
-  <span class="footer__cc">
-    <img src="/icons/cc.svg" alt="" class="footer__cc-icon" />
-    {new Date().getFullYear()} Ada Homolova
-    &nbsp;·&nbsp;
-    <a
-      href="https://creativecommons.org/licenses/by-sa/4.0/?ref=chooser-v1"
-      target="_blank"
-      rel="license noopener"
-    >CC BY-SA 4.0</a>
-  </span>
-  <span>
-    <a href={emailHref}>{emailDisplay}</a>
-    &nbsp;·&nbsp;
-    <a href="/">home</a>
-    &nbsp;·&nbsp;
-    <a href="/hello">about</a>
-    &nbsp;·&nbsp;
-    <a href="/rss.xml">rss</a>
-    {#if showSubscribeLink}
-      &nbsp;·&nbsp;
-      <a href="/newsletter">subscribe →</a>
-    {/if}
-  </span>
-{/snippet}
-
 <div class="site-root" data-theme={meta?.theme}>
 <header class="nav" class:nav--bare={bare}>
   <div class="nav__inner">
+    <details class="site-menu" bind:open={menuOpen}>
+      <summary aria-label="Site navigation">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </summary>
+      <nav class="site-menu__panel" aria-label="Site">
+        <ul>
+          <li><a href="/" aria-current={page.url.pathname === '/' ? 'page' : undefined}>Home</a></li>
+          <li><a href="/hello" aria-current={page.url.pathname === '/hello' ? 'page' : undefined}>About</a></li>
+          <li><a href="/newsletter" aria-current={page.url.pathname === '/newsletter' ? 'page' : undefined}>Subscribe</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+        </ul>
+        <ul class="site-menu__elsewhere">
+          <li><a href={emailHref}>{emailDisplay}</a></li>
+          <li><a href="https://bsky.app/profile/adahomolova.bsky.social" rel="me">Bluesky</a></li>
+          <li><a href="https://datasci.social/@adahomolova" rel="me">Mastodon</a></li>
+        </ul>
+      </nav>
+    </details>
     <a href="/" class="nav__mark" style:--mark-fill={headerFill}>Hey it's Ada</a>
   </div>
-  <!-- Mastodon identity verification (rel="me") — present in the HTML,
-       invisible to visitors. -->
-  <a rel="me" href="https://datasci.social/@adahomolova" class="visually-hidden">Mastodon</a>
 </header>
 
 <main class:bare>
@@ -173,7 +170,31 @@
   style:--footer-accent={footerAccent}
 >
   <div class="footer__inner">
-    {@render footerLinks()}
+    <span class="footer__cc">
+      <img src="/icons/cc.svg" alt="" class="footer__cc-icon" />
+      {new Date().getFullYear()} Ada Homolova
+      &nbsp;·&nbsp;
+      <a
+        href="https://creativecommons.org/licenses/by-sa/4.0/?ref=chooser-v1"
+        target="_blank"
+        rel="license noopener"
+      >CC BY-SA 4.0</a>
+    </span>
+    <nav class="footer__links" aria-label="Footer">
+      <div class="footer__link-row">
+        <a href="/">home</a>
+        <a href="/hello">about</a>
+        <a href="/rss.xml">rss</a>
+        {#if page.url.pathname !== '/newsletter'}
+          <a href="/newsletter">subscribe →</a>
+        {/if}
+      </div>
+      <div class="footer__link-row">
+        <a href={emailHref}>{emailDisplay}</a>
+        <a href="https://bsky.app/profile/adahomolova.bsky.social" rel="me">Bluesky</a>
+        <a href="https://datasci.social/@adahomolova" rel="me">Mastodon</a>
+      </div>
+    </nav>
   </div>
 </footer>
 </div>
@@ -228,6 +249,7 @@
   :global(img) { max-width: 100%; height: auto; }
   :global(a:focus-visible),
   :global(button:focus-visible),
+  :global(summary:focus-visible),
   :global(input:focus-visible),
   :global(textarea:focus-visible),
   :global([tabindex]:focus-visible) {
@@ -236,6 +258,8 @@
   }
 
   .nav {
+    position: relative;
+    z-index: 50;
     background: var(--bg);
   }
   .nav--bare {
@@ -247,10 +271,12 @@
     z-index: 50;
     pointer-events: none;
   }
-  .nav--bare .nav__mark {
+  .nav--bare .nav__mark,
+  .nav--bare .site-menu {
     pointer-events: auto;
   }
   .nav__inner {
+    position: relative;
     max-width: var(--container);
     margin: 0 auto;
     padding: 22px 24px 18px;
@@ -270,17 +296,62 @@
     line-height: 1;
   }
 
-  .visually-hidden {
+  .site-menu {
     position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .site-menu summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    list-style: none;
+    cursor: pointer;
+    color: var(--ink);
+    background: var(--bg);
+    border-radius: 50%;
+  }
+  .site-menu summary::-webkit-details-marker { display: none; }
+  .site-menu summary:hover { background: var(--card); }
+  .site-menu__panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 12px;
+    width: min(18rem, calc(100vw - 48px));
+    max-height: calc(100svh - 88px);
+    overflow-y: auto;
+    padding: 12px 20px;
+    background: var(--bg);
+    color: var(--ink);
+    border: var(--border);
+    box-shadow: 3px 3px 0 var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .site-menu__panel ul {
+    list-style: none;
+    margin: 0;
     padding: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
+  }
+  .site-menu__panel .site-menu__elsewhere {
+    border-top: 1px solid var(--body-soft);
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  .site-menu__panel a {
+    display: block;
+    padding: 10px 0;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--accent);
+  }
+  .site-menu__panel a:hover,
+  .site-menu__panel a[aria-current='page'] {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
   }
 
   main {
@@ -302,6 +373,15 @@
     justify-content: space-between;
     font-size: 14px;
     color: var(--body-soft);
+  }
+  .footer__links {
+    display: grid;
+    gap: 8px;
+  }
+  .footer__link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
   }
   .footer__cc {
     display: inline-flex;
@@ -326,6 +406,7 @@
       text-align: center;
       gap: 12px;
     }
+    .footer__link-row { justify-content: center; }
   }
 
   main.bare {
