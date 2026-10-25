@@ -277,9 +277,10 @@
   }
   .nav__inner {
     position: relative;
-    max-width: var(--container);
+    max-width: var(--measure);
+    width: calc(100% - 48px);
     margin: 0 auto;
-    padding: 22px 24px 18px;
+    padding: 20px var(--gutter);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -298,7 +299,8 @@
 
   .site-menu {
     position: absolute;
-    left: 12px;
+    /* Align the 22px icon with the content edge; its 44px hit area extends left. */
+    left: calc(var(--gutter) - 11px);
     top: 50%;
     transform: translateY(-50%);
   }
@@ -319,7 +321,7 @@
   .site-menu__panel {
     position: absolute;
     top: calc(100% + 8px);
-    left: 12px;
+    left: 11px;
     width: min(18rem, calc(100vw - 48px));
     max-height: calc(100svh - 88px);
     overflow-y: auto;
