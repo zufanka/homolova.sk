@@ -28,7 +28,7 @@
             <a class="hero__link hero__link--pink" href="/hello">data journalist</a>
             and a
             <a class="hero__link hero__link--green" href="https://datafrosch.fun" target="_blank" rel="noopener">professional frosch</a>.
-            Here I publish essays on what intrigues me about the weird and wondrous systems we live in.
+            I write to understand the weird and wondrous systems we live in.
           </p>
           <a href="/newsletter" class="btn">subscribe →</a>
         </div>
